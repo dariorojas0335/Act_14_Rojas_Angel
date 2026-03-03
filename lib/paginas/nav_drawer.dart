@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/paginas/proyectos_page.dart';
+import 'package:go_router/go_router.dart';
 
 class NavDrawer extends StatelessWidget {
   const NavDrawer({super.key});
@@ -29,20 +29,17 @@ class NavDrawer extends StatelessWidget {
             ),
           ),
           // Opciones del menú basadas en el boceto
-          _crearElementoMenu(Icons.home, 'Inicio', context, () {}),
-          _crearElementoMenu(Icons.assignment, 'Proyectos', context, () {
-            // Navega a la pantalla de proyectos
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const ProyectosPage()));
-          }),
-          _crearElementoMenu(Icons.group, 'Empleados', context, () {}),
+          _crearElementoMenu(Icons.home, 'Inicio', context, () => context.go('/')),
+          _crearElementoMenu(Icons.assignment, 'Proyectos', context, () => context.go('/proyectos')),
+          _crearElementoMenu(Icons.group, 'Empleados', context, () => context.go('/empleados')),
           _crearElementoMenu(Icons.business_center, 'Clientes', context, () {}),
           _crearElementoMenu(Icons.construction, 'Materiales', context, () {}),
           _crearElementoMenu(Icons.local_shipping, 'Maquinaria', context, () {}),
           _crearElementoMenu(Icons.receipt_long, 'Facturas', context, () {}),
           const Divider(), // Línea divisoria
-          _crearElementoMenu(Icons.login, 'Login', context, () {}),
-          _crearElementoMenu(Icons.person_add, 'Register', context, () {}),
-          _crearElementoMenu(Icons.exit_to_app, 'Cerrar sesión', context, () {}),
+          _crearElementoMenu(Icons.login, 'Login', context, () => context.go('/login')),
+          _crearElementoMenu(Icons.person_add, 'Register', context, () => context.go('/registro')),
+          _crearElementoMenu(Icons.exit_to_app, 'Cerrar sesión', context, () => context.go('/login')), // Redirige a login al cerrar sesión
         ],
       ),
     );

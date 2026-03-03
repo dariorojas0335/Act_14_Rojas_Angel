@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/paginas/proyecto_detalle_page.dart';
+import 'package:go_router/go_router.dart';
+import 'package:myapp/paginas/nav_drawer.dart';
 
 class ProyectosPage extends StatelessWidget {
   const ProyectosPage({super.key});
@@ -18,14 +19,9 @@ class ProyectosPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Proyectos'), // Título de la pantalla
-        backgroundColor: Colors.green,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.construction),
-          ),
-        ],
+        centerTitle: true,
       ),
+      drawer: const NavDrawer(),
       body: ListView.builder(
         itemCount: projectImages.length, // Usa la longitud de la lista de imágenes
         itemBuilder: (context, index) {
@@ -33,13 +29,7 @@ class ProyectosPage extends StatelessWidget {
           // Recreación de las tarjetas del boceto
           return GestureDetector(
             onTap: () {
-              // Navega a la pantalla de detalle del proyecto individual
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ProyectoDetallePage(imagePath: imagePath), // Pasa la ruta de la imagen
-                ),
-              );
+              context.push('/proyecto_detalle', extra: imagePath);
             },
             child: Card(
               margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

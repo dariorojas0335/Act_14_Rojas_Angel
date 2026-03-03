@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:myapp/paginas/nav_drawer.dart';
-import 'package:myapp/paginas/proyecto_detalle_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -77,10 +77,7 @@ class HomePage extends StatelessWidget {
   Widget _buildProjectCard(BuildContext context, String title, String imagePath, String status) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => ProyectoDetallePage(imagePath: imagePath)),
-        );
+        context.push('/proyecto_detalle', extra: imagePath);
       },
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

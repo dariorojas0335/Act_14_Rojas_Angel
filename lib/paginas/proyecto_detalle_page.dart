@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:myapp/paginas/nav_drawer.dart';
 
 class ProyectoDetallePage extends StatelessWidget {
   final String imagePath;
@@ -10,14 +12,9 @@ class ProyectoDetallePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detalle del Proyecto'), // Título de la pantalla
-        backgroundColor: Colors.green,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.construction),
-          ),
-        ],
+        centerTitle: true,
       ),
+      drawer: const NavDrawer(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
